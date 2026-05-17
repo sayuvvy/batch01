@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: product-merchant-dw-etl-test
+
+  main:
+    allow-bean-definition-overriding: true   # our BatchInfraConfig.jobRepository overrides auto-config
+
+  batch:
+    jdbc:
+      initialize-schema: always
+      table-prefix: BATCH_
+    job:
+      enabled: false
+
+  # Use H2 in-memory for all datasources in tests
+  datasource:
+    product:
+      driver-class-name: org.h2.Driver
+      jdbc-url: jdbc:h2:mem:productdb;DB_CLOSE_DELAY=-1;MODE=MSSQLServer;INIT=RUNSCRIPT FROM 'classpath:schema-product.sql'
+      username: sa
+      password:
+      hikari:
+        pool-name: ProductPool-Test
+        maximum-pool-size: 2
+
+    merchant:
+      driver-class-name: org.h2.Driver
+      jdbc-url: jdbc:h2:mem:merchantdb;DB_CLOSE_DELAY=-1;MODE=MSSQLServer;INIT=RUNSCRIPT FROM 'classpath:schema-merchant.sql'
+      username: sa
+      password:
+      hikari:
+        pool-name: MerchantPool-Test
+        maximum-pool-size: 2
+
+    dw:
+      driver-class-name: org.h2.Driver
+      jdbc-url: jdbc:h2:mem:dwdb;DB_CLOSE_DELAY=-1;MODE=MSSQLServer;INIT=RUNSCRIPT FROM 'classpath:schema-dw.sql'
+      username: sa
+      password:
+      hikari:
+        pool-name: DWPool-Test
+        maximum-pool-size: 5
+
+    # Meta datasource: Spring Batch JobRepository tables (BATCH_*)
+    meta:
+      driver-class-name: org.h2.Driver
+      jdbc-url: jdbc:h2:mem:metadb;DB_CLOSE_DELAY=-1;MODE=MSSQLServer
+      username: sa
+      password:
+      hikari:
+        pool-name: MetaPool-Test
+        maximum-pool-size: 2
+
+  mail:
+    host: localhost
+    port: 3025
+    username: test
+    password: test
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
+
+etl:
+  inventory-api:
+    base-url: http://localhost:8089/v1
+    timeout-seconds: 5
+  notification:
+    from: test@test.com
+    to:
+      etl-team: etl@test.com
+      data-ops: dataops@test.com
+      oncall:   oncall@test.com
+    cc:
+      manager: mgr@test.com
+  job:
+    chunk-size: 10
+    error-threshold: 100
+    max-retries: 2
+
+logging:
+  level:
+    root: WARN
+    com.company.etl: DEBUG
+    org.springframework.batch: DEBUG

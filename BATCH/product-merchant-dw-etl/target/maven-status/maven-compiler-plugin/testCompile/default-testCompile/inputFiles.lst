@@ -1,0 +1,14 @@
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\BatchApplicationTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\interceptor\DqStepExecutionListenerTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\listener\ChunkLoggingListenerTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\listener\JobLoggingListenerTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\listener\StepLoggingListenerTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\mapping\MerchantRowMapperTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\mapping\ProductRowMapperTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\model\ModelTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\policy\EtlSkipRetryPolicyTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\processor\ProductMerchantProcessorTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\reader\InventoryApiClientTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\tasklet\EmailNotificationTaskletTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\tasklet\PreSessionSqlTaskletTest.java
+C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\src\test\java\com\company\etl\writer\RejectTableWriterTest.java

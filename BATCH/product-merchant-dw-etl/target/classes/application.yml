@@ -1,0 +1,124 @@
+spring:
+  application:
+    name: product-merchant-dw-etl
+
+  main:
+    allow-bean-definition-overriding: true   # BatchInfraConfig.jobRepository overrides Spring Boot auto-config
+
+  batch:
+    jdbc:
+      initialize-schema: always   # Use 'never' in prod; apply schema-sqlserver.sql manually
+      table-prefix: BATCH_        # Spring Batch metadata table prefix in metadb02
+    job:
+      enabled: false          # Jobs triggered by scheduler only, not on startup
+
+  # ── Product DataSource (ProductDB) ─────────────────────────────
+  datasource:
+    product:
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${ETL_PRODUCT_DB_HOST:sqlserver-product.company.com}:1433;databaseName=ProductDB;encrypt=true;trustServerCertificate=true;
+      username: ${ETL_PRODUCT_DB_USER:etl_product_reader}
+      password: ${ETL_PRODUCT_DB_PASSWORD:}
+      hikari:
+        pool-name: ProductPool
+        maximum-pool-size: 5
+        minimum-idle: 1
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+    # ── Merchant DataSource (MerchantDB) ────────────────────────
+    merchant:
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${ETL_MERCHANT_DB_HOST:sqlserver-merchant.company.com}:1433;databaseName=MerchantDB;encrypt=true;trustServerCertificate=true;
+      username: ${ETL_MERCHANT_DB_USER:etl_merchant_reader}
+      password: ${ETL_MERCHANT_DB_PASSWORD:}
+      hikari:
+        pool-name: MerchantPool
+        maximum-pool-size: 5
+        minimum-idle: 1
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+    # ── DW DataSource (DataWarehouseDB) – primary / target writes ─
+    dw:
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${ETL_DW_DB_HOST:sqlserver-dw.company.com}:1433;databaseName=DataWarehouseDB;encrypt=true;trustServerCertificate=true;
+      username: ${ETL_DW_DB_USER:etl_dw_writer}
+      password: ${ETL_DW_DB_PASSWORD:}
+      hikari:
+        pool-name: DWPool
+        maximum-pool-size: 10
+        minimum-idle: 2
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+    # ── Meta DataSource (metadb02) – Spring Batch JobRepository only ──
+    meta:
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${ETL_META_DB_HOST:metadb02.company.com}:1433;databaseName=${ETL_META_DB_NAME:BatchMetaDB};encrypt=true;trustServerCertificate=true;
+      username: ${ETL_META_DB_USER:etl_batch_meta}
+      password: ${ETL_META_DB_PASSWORD:}
+      hikari:
+        pool-name: MetaPool
+        maximum-pool-size: 5
+        minimum-idle: 1
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+  # ── Email / SMTP (FR-NOTIFY) ─────────────────────────────────────
+  mail:
+    host: ${ETL_SMTP_HOST:smtp.company.com}
+    port: 587
+    username: ${ETL_SMTP_USER:etl-notifications@company.com}
+    password: ${ETL_SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            enable: false
+
+# ── ETL-specific configuration ──────────────────────────────────────
+etl:
+  inventory-api:
+    base-url: ${ETL_INVENTORY_API_BASE_URL:https://api.datamock.dev/v1}
+    timeout-seconds: 60
+
+  notification:
+    from: ${ETL_SENDER_EMAIL:etl-notifications@company.com}
+    to:
+      etl-team: ${ETL_NOTIFY_ETL_TEAM:etl-team@company.com}
+      data-ops: ${ETL_NOTIFY_DATA_OPS:data-ops@company.com}
+      oncall:   ${ETL_NOTIFY_ONCALL:oncall@company.com}
+    cc:
+      manager:  ${ETL_NOTIFY_MANAGER:manager@company.com}
+
+  job:
+    chunk-size: 1000
+    error-threshold: 100
+    max-retries: 2
+
+# ── Logging ──────────────────────────────────────────────────────────
+logging:
+  level:
+    root: INFO
+    com.company.etl: DEBUG
+    org.springframework.batch: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+# ── Management / Actuator ────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always

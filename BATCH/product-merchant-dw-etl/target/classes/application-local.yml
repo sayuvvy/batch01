@@ -1,0 +1,185 @@
+# =============================================================================
+# LOCAL DEVELOPMENT PROFILE  (--spring.profiles.active=local)
+# =============================================================================
+#
+# Connects to local / developer SQL Server instances for all three datasources.
+# Override any value by setting the corresponding environment variable before
+# running, e.g.:
+#
+#   $env:LOCAL_PRODUCT_DB_HOST  = "localhost\SQLEXPRESS"
+#   $env:LOCAL_PRODUCT_DB_USER  = "etl_product_reader"
+#   $env:LOCAL_PRODUCT_DB_PASS  = "secret"
+#
+# How to run:
+#   mvn spring-boot:run -Dspring-boot.run.profiles=local
+#   java -jar target/product-merchant-dw-etl-1.0.0.jar --spring.profiles.active=local
+#
+# Trigger the job manually via:
+#   POST http://localhost:8080/local/job/run
+#   POST http://localhost:8080/local/job/run?fromDate=2026-04-01T00:00:00&toDate=2026-04-07T23:59:59
+# =============================================================================
+
+spring:
+  application:
+    name: product-merchant-dw-etl-local
+
+  batch:
+    jdbc:
+      initialize-schema: never   # Auto-creates BATCH_* tables in metadb02 on startup
+      table-prefix: BATCH_        # Must match BatchInfraConfig.setTablePrefix()
+    job:
+      enabled: true        # Scheduler-driven; trigger manually via /local/job/run
+
+  # ── Product DataSource — local SQL Server (ProductDB) ──────────────────────
+  datasource:
+    product:
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${LOCAL_PRODUCT_DB_HOST:localhost}:${LOCAL_PRODUCT_DB_PORT:49821};databaseName=${LOCAL_PRODUCT_DB_NAME:proddb02};encrypt=false;trustServerCertificate=true;
+      username: ${LOCAL_PRODUCT_DB_USER:rootsa}
+      password: ${LOCAL_PRODUCT_DB_PASS:Sartnplogin@123$}
+      hikari:
+        pool-name: ProductPool-Local
+        maximum-pool-size: 3
+        minimum-idle: 1
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+    # ── Merchant DataSource — local SQL Server (MerchantDB) ──────────────────
+    merchant:
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${LOCAL_MERCHANT_DB_HOST:localhost}:${LOCAL_MERCHANT_DB_PORT:49821};databaseName=${LOCAL_MERCHANT_DB_NAME:merchdb02};encrypt=false;trustServerCertificate=true;
+      username: ${LOCAL_MERCHANT_DB_USER:rootsa}
+      password: ${LOCAL_MERCHANT_DB_PASS:Sartnplogin@123$}
+      hikari:
+        pool-name: MerchantPool-Local
+        maximum-pool-size: 3
+        minimum-idle: 1
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+    # ── DW DataSource — local SQL Server (DataWarehouseDB / target writes) ──
+    dw:
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${LOCAL_DW_DB_HOST:localhost}:${LOCAL_DW_DB_PORT:49821};databaseName=${LOCAL_DW_DB_NAME:dwdb02};encrypt=false;trustServerCertificate=true;
+      username: ${LOCAL_DW_DB_USER:rootsa}
+      password: ${LOCAL_DW_DB_PASS:Sartnplogin@123$}
+      hikari:
+        pool-name: DWPool-Local
+        maximum-pool-size: 5
+        minimum-idle: 1
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+    # ── Meta DataSource — local metadb02 (Spring Batch JobRepository only) ──
+    meta:
+      initialization-mode: never
+      driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+      jdbc-url: jdbc:sqlserver://${LOCAL_META_DB_HOST:localhost}:${LOCAL_META_DB_PORT:49821};databaseName=${LOCAL_META_DB_NAME:metadb02};encrypt=false;trustServerCertificate=true;
+      username: ${LOCAL_META_DB_USER:rootsa}
+      password: ${LOCAL_META_DB_PASS:Sartnplogin@123$}
+      hikari:
+        pool-name: MetaPool-Local
+        maximum-pool-size: 3
+        minimum-idle: 1
+        connection-timeout: 30000
+        idle-timeout: 600000
+        max-lifetime: 1800000
+
+  # ── SMTP — use local MailHog / smtp4dev, or set AUTH=false to swallow ───────
+  mail:
+    host: ${LOCAL_SMTP_HOST:localhost}
+    port: ${LOCAL_SMTP_PORT:1025}   # MailHog default; smtp4dev default is 25
+    username: ${LOCAL_SMTP_USER:local}
+    password: ${LOCAL_SMTP_PASS:local}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+# ── ETL-specific configuration ────────────────────────────────────────────────
+etl:
+  inventory-api:
+    # Point to WireMock or any local mock server.
+    # Start WireMock: java -jar wiremock-standalone.jar --port 8089
+    base-url: http://localhost:8089/v1
+    timeout-seconds: 10
+
+  notification:
+    from: local-etl@localhost
+    to:
+      etl-team: dev@localhost
+      data-ops: dev@localhost
+      oncall:   dev@localhost
+    cc:
+      manager:  dev@localhost
+
+  job:
+    chunk-size: 100          # Smaller chunks for faster local feedback
+    error-threshold: 100
+    max-retries: 2
+
+# ── Logging — verbose for local development ────────────────────────────────
+logging:
+  level:
+    root: INFO
+    com.company.etl: DEBUG
+    org.springframework.batch: DEBUG
+    org.springframework.jdbc: DEBUG
+    com.zaxxer.hikari: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %highlight(%-5level) %cyan(%logger{36}) - %msg%n"
+
+# ── Management / Actuator ──────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, env, beans, batch
+  endpoint:
+    health:
+      show-details: always
+    env:
+      show-values: always
+
+# ── SQL Server connection quick-reference ─────────────────────────────────
+# Set these environment variables before starting the application.
+# Defaults (shown below) assume a local default instance on localhost:1433.
+#
+# Variable                   Default                    Targets
+# ─────────────────────────────────────────────────────────────────────────
+# LOCAL_PRODUCT_DB_HOST      localhost                  ProductDB server
+# LOCAL_PRODUCT_DB_PORT      1433                       ProductDB port
+# LOCAL_PRODUCT_DB_NAME      ProductDB                  ProductDB database
+# LOCAL_PRODUCT_DB_USER      etl_product_reader         ProductDB login
+# LOCAL_PRODUCT_DB_PASS      (empty)                    ProductDB password
+#
+# LOCAL_MERCHANT_DB_HOST     localhost                  MerchantDB server
+# LOCAL_MERCHANT_DB_PORT     1433                       MerchantDB port
+# LOCAL_MERCHANT_DB_NAME     MerchantDB                 MerchantDB database
+# LOCAL_MERCHANT_DB_USER     etl_merchant_reader        MerchantDB login
+# LOCAL_MERCHANT_DB_PASS     (empty)                    MerchantDB password
+#
+# LOCAL_DW_DB_HOST           localhost                  DataWarehouseDB server
+# LOCAL_DW_DB_PORT           1433                       DataWarehouseDB port
+# LOCAL_DW_DB_NAME           DataWarehouseDB            DataWarehouseDB database
+# LOCAL_DW_DB_USER           etl_dw_writer              DataWarehouseDB login
+# LOCAL_DW_DB_PASS           (empty)                    DataWarehouseDB password
+#
+# LOCAL_META_DB_HOST         localhost                  metadb02 server (Batch metadata)
+# LOCAL_META_DB_PORT         1433                       metadb02 port
+# LOCAL_META_DB_NAME         BatchMetaDB                metadb02 database
+# LOCAL_META_DB_USER         etl_batch_meta             metadb02 login
+# LOCAL_META_DB_PASS         (empty)                    metadb02 password
+#
+# Named-instance example (SQLEXPRESS):
+#   LOCAL_PRODUCT_DB_HOST=localhost\SQLEXPRESS
+#
+# Azure SQL / remote example:
+#   LOCAL_PRODUCT_DB_HOST=myserver.database.windows.net
+#   LOCAL_PRODUCT_DB_PORT=1433
+# ──────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,337 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< com.company.etl:product-merchant-dw-etl >---------------
+[INFO] Building product-merchant-dw-etl 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ product-merchant-dw-etl ---
+[INFO] Deleting C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\target
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ product-merchant-dw-etl ---
+[INFO] argLine set to -javaagent:C:\\Users\\Yuvaraj.Arumugam\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=C:\\Users\\Yuvaraj.Arumugam\\Workspace\\07APR2026\\03CODE_GEN\\product-merchant-dw-etl\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ product-merchant-dw-etl ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ product-merchant-dw-etl ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ product-merchant-dw-etl ---
+[INFO] Copying 4 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ product-merchant-dw-etl ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 14 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ product-merchant-dw-etl ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.company.etl.BatchApplicationTest
+00:35:03.572 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.company.etl.BatchApplicationTest]: BatchApplicationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:35:03.911 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.company.etl.BatchApplication for test class com.company.etl.BatchApplicationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.0)
+
+2026-04-08 00:35:05.042 [main] INFO  c.company.etl.BatchApplicationTest - Starting BatchApplicationTest using Java 17.0.14 with PID 21764 (started by Yuvaraj.Arumugam in C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl)
+2026-04-08 00:35:05.044 [main] DEBUG c.company.etl.BatchApplicationTest - Running with Spring Boot v3.4.0, Spring v6.2.0
+2026-04-08 00:35:05.045 [main] INFO  c.company.etl.BatchApplicationTest - The following 1 profile is active: "test"
+2026-04-08 00:35:08.291 [main] WARN  o.s.b.c.l.AbstractListenerFactoryBean - org.springframework.batch.item.ItemReader is an interface. The implementing class will not be queried for annotation based listener configurations. If using @StepScope on a @Bean method, be sure to return the implementing class so listener annotations can be used.
+2026-04-08 00:35:08.297 [main] WARN  o.s.b.c.l.AbstractListenerFactoryBean - org.springframework.batch.item.ItemReader is an interface. The implementing class will not be queried for annotation based listener configurations. If using @StepScope on a @Bean method, be sure to return the implementing class so listener annotations can be used.
+2026-04-08 00:35:09.513 [main] DEBUG o.s.b.c.c.s.JobRegistrySmartInitializingSingleton - Registering job: productMerchantDwLoadJob
+2026-04-08 00:35:09.542 [main] INFO  c.company.etl.BatchApplicationTest - Started BatchApplicationTest in 5.231 seconds (process running for 7.914)
+mvn : OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because 
+bootstrap classpath has been appended
+At line:1 char:185
++ ... erchant-dw-etl"; mvn clean verify --no-transfer-progress 2>&1 | Out-F ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (OpenJDK 64-Bit ...s been appended:String) [], RemoteExceptio 
+   n
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.490 s -- in com.company.etl.BatchApplicationTest
+[INFO] Running com.company.etl.interceptor.DqStepExecutionListenerTest
+2026-04-08 00:35:10.710 [main] INFO  c.c.e.i.DqStepExecutionListener - [DQ-Interceptor] Step 'dqStep' starting | JobExecutionId=null
+2026-04-08 00:35:10.739 [main] INFO  c.c.e.i.DqStepExecutionListener - [DQ-Interceptor] Step 'dqStep' completed | JobExecutionId=null | ReadCount=0 | WriteCount=0 | FilterCount=0 | SkipCount=0
+2026-04-08 00:35:10.741 [main] INFO  c.c.e.i.DqStepExecutionListener - [DQ-Interceptor] Step 'dqStep' completed | JobExecutionId=null | ReadCount=0 | WriteCount=0 | FilterCount=0 | SkipCount=0
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in com.company.etl.interceptor.DqStepExecutionListenerTest
+[INFO] Running com.company.etl.listener.ChunkLoggingListenerTest
+2026-04-08 00:35:10.752 [main] ERROR c.c.e.listener.ChunkLoggingListener - [CHUNK] Chunk error | StepName=testStep | JobExecutionId=null
+2026-04-08 00:35:10.755 [main] INFO  c.c.e.listener.ChunkLoggingListener - [CHUNK] After chunk | StepName=testStep | JobExecutionId=null | ItemCount=0
+2026-04-08 00:35:10.756 [main] DEBUG c.c.e.listener.ChunkLoggingListener - [CHUNK] Before chunk | StepName=testStep | JobExecutionId=null
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.company.etl.listener.ChunkLoggingListenerTest
+[INFO] Running com.company.etl.listener.JobLoggingListenerTest
+2026-04-08 00:35:10.759 [main] INFO  c.c.etl.listener.JobLoggingListener - [JOB] Completed | JobName=productMerchantDwLoadJob | JobExecutionId=null | Status=FAILED | DurationMs=300000
+2026-04-08 00:35:10.759 [main] ERROR c.c.etl.listener.JobLoggingListener - [JOB] Failure exception | JobExecutionId=null | Error=Test failure
+java.lang.RuntimeException: Test failure
+	at com.company.etl.listener.JobLoggingListenerTest.shouldLogAfterJobFailedWithoutException(JobLoggingListenerTest.java:39)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:767)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$8(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-08 00:35:10.769 [main] INFO  c.c.etl.listener.JobLoggingListener - [JOB] Completed | JobName=productMerchantDwLoadJob | JobExecutionId=null | Status=COMPLETED | DurationMs=300000
+2026-04-08 00:35:10.770 [main] INFO  c.c.etl.listener.JobLoggingListener - [JOB] Starting | JobName=productMerchantDwLoadJob | JobExecutionId=null | Params={}
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.company.etl.listener.JobLoggingListenerTest
+[INFO] Running com.company.etl.listener.StepLoggingListenerTest
+2026-04-08 00:35:10.776 [main] INFO  c.c.etl.listener.StepLoggingListener - [STEP] Starting | StepName=testStep | JobExecutionId=null
+2026-04-08 00:35:10.778 [main] INFO  c.c.etl.listener.StepLoggingListener - [STEP] Completed | StepName=testStep | JobExecutionId=null | ExitStatus=COMPLETED | ReadCount=0 | WriteCount=0 | CommitCount=0 | RollbackCount=0 | SkipCount=0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.company.etl.listener.StepLoggingListenerTest
+[INFO] Running com.company.etl.mapping.MerchantRowMapperTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.894 s -- in com.company.etl.mapping.MerchantRowMapperTest
+[INFO] Running com.company.etl.mapping.ProductRowMapperTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.company.etl.mapping.ProductRowMapperTest
+[INFO] Running com.company.etl.model.ModelTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.company.etl.model.ModelTest
+[INFO] Running com.company.etl.policy.EtlSkipRetryPolicyTest
+2026-04-08 00:35:11.755 [main] WARN  c.c.etl.policy.EtlSkipRetryPolicy - DQ skip at count=0: DQ failure
+2026-04-08 00:35:11.767 [main] WARN  c.c.etl.policy.EtlSkipRetryPolicy - DQ skip at count=1: State error
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.company.etl.policy.EtlSkipRetryPolicyTest
+[INFO] Running com.company.etl.processor.ProductMerchantProcessorTest
+2026-04-08 00:35:12.026 [main] WARN  c.c.e.p.ProductMerchantProcessor - [DQ] dq-rule-002: ProductName is NULL for ProductID=1
+2026-04-08 00:35:12.041 [main] WARN  c.c.e.p.ProductMerchantProcessor - [DQ] dq-rule-002: ProductName is NULL for ProductID=1
+2026-04-08 00:35:12.073 [main] DEBUG c.c.e.p.ProductMerchantProcessor - [JOIN] No merchant found for SupplierID=99 û filtering out
+2026-04-08 00:35:12.133 [main] WARN  c.c.e.p.ProductMerchantProcessor - [DQ] dq-rule-001: ProductID is NULL û skipping record
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.375 s -- in com.company.etl.processor.ProductMerchantProcessorTest
+[INFO] Running com.company.etl.reader.InventoryApiClientTest
+2026-04-08 00:35:12.808 [main] WARN  c.c.etl.reader.InventoryApiClient - [API] Inventory API lookup failed for productName='Laptop': API unavailable
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.639 s -- in com.company.etl.reader.InventoryApiClientTest
+[INFO] Running com.company.etl.tasklet.EmailNotificationTaskletTest
+2026-04-08 00:35:13.243 [main] INFO  c.c.e.t.EmailNotificationTasklet - [NOTIFY] Evaluating notification trigger | JobExecutionId=10
+2026-04-08 00:35:13.255 [main] WARN  c.c.e.t.EmailNotificationTasklet - [NOTIFY] WARNING email dispatched (zero rows) | JobExecutionId=10
+2026-04-08 00:35:13.282 [main] INFO  c.c.e.t.EmailNotificationTasklet - [NOTIFY] Evaluating notification trigger | JobExecutionId=10
+2026-04-08 00:35:13.283 [main] INFO  c.c.e.t.EmailNotificationTasklet - [NOTIFY] SUCCESS email dispatched | JobExecutionId=10
+2026-04-08 00:35:13.287 [main] INFO  c.c.e.t.EmailNotificationTasklet - [NOTIFY] Evaluating notification trigger | JobExecutionId=10
+2026-04-08 00:35:13.290 [main] WARN  c.c.e.t.EmailNotificationTasklet - [NOTIFY] WARNING email dispatched (zero rows) | JobExecutionId=10
+2026-04-08 00:35:13.298 [main] INFO  c.c.e.t.EmailNotificationTasklet - [NOTIFY] Evaluating notification trigger | JobExecutionId=10
+2026-04-08 00:35:13.300 [main] ERROR c.c.e.t.EmailNotificationTasklet - [NOTIFY] FAILURE email dispatched | JobExecutionId=10
+2026-04-08 00:35:13.312 [main] INFO  c.c.e.t.EmailNotificationTasklet - [NOTIFY] Evaluating notification trigger | JobExecutionId=10
+2026-04-08 00:35:13.314 [main] ERROR c.c.e.t.EmailNotificationTasklet - [NOTIFY] Failed to send email 'SUCCESS: Product-Merchant DW Load Pipeline Completed': SMTP down
+java.lang.RuntimeException: SMTP down
+	at org.springframework.mail.MailSender.send(MailSender.java:42)
+	at com.company.etl.tasklet.EmailNotificationTasklet.sendEmail(EmailNotificationTasklet.java:163)
+	at com.company.etl.tasklet.EmailNotificationTasklet.sendSuccessEmail(EmailNotificationTasklet.java:112)
+	at com.company.etl.tasklet.EmailNotificationTasklet.execute(EmailNotificationTasklet.java:65)
+	at com.company.etl.tasklet.EmailNotificationTaskletTest.shouldNotThrowWhenMailFails(EmailNotificationTaskletTest.java:144)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:767)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$8(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-04-08 00:35:13.315 [main] INFO  c.c.e.t.EmailNotificationTasklet - [NOTIFY] SUCCESS email dispatched | JobExecutionId=10
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.496 s -- in com.company.etl.tasklet.EmailNotificationTaskletTest
+[INFO] Running com.company.etl.tasklet.PreSessionSqlTaskletTest
+2026-04-08 00:35:13.664 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Starting pre-session SQL | JobExecutionId=42
+2026-04-08 00:35:13.665 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 1: Truncating ETL_RunLog_Staging
+2026-04-08 00:35:13.686 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 2: Inserting ETL run log entry
+2026-04-08 00:35:13.690 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 3: Backing up FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.691 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 4: Updating statistics on FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.691 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Pre-session SQL completed | JobExecutionId=42
+2026-04-08 00:35:13.701 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Starting pre-session SQL | JobExecutionId=42
+2026-04-08 00:35:13.701 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 1: Truncating ETL_RunLog_Staging
+2026-04-08 00:35:13.702 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 2: Inserting ETL run log entry
+2026-04-08 00:35:13.703 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 3: Backing up FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.703 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 4: Updating statistics on FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.703 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Pre-session SQL completed | JobExecutionId=42
+2026-04-08 00:35:13.709 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Starting pre-session SQL | JobExecutionId=42
+2026-04-08 00:35:13.710 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 1: Truncating ETL_RunLog_Staging
+2026-04-08 00:35:13.710 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 2: Inserting ETL run log entry
+2026-04-08 00:35:13.710 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 3: Backing up FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.710 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 4: Updating statistics on FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.711 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Pre-session SQL completed | JobExecutionId=42
+2026-04-08 00:35:13.720 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Starting pre-session SQL | JobExecutionId=42
+2026-04-08 00:35:13.720 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 1: Truncating ETL_RunLog_Staging
+2026-04-08 00:35:13.720 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 2: Inserting ETL run log entry
+2026-04-08 00:35:13.721 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 3: Backing up FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.721 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 4: Updating statistics on FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.721 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Pre-session SQL completed | JobExecutionId=42
+2026-04-08 00:35:13.728 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Starting pre-session SQL | JobExecutionId=42
+2026-04-08 00:35:13.728 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 1: Truncating ETL_RunLog_Staging
+2026-04-08 00:35:13.729 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 2: Inserting ETL run log entry
+2026-04-08 00:35:13.729 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 3: Backing up FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.729 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 4: Updating statistics on FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.729 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Pre-session SQL completed | JobExecutionId=42
+2026-04-08 00:35:13.736 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Starting pre-session SQL | JobExecutionId=42
+2026-04-08 00:35:13.736 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 1: Truncating ETL_RunLog_Staging
+2026-04-08 00:35:13.736 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 2: Inserting ETL run log entry
+2026-04-08 00:35:13.736 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 3: Backing up FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.737 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Step 4: Updating statistics on FACT_Product_Merchant_Summary
+2026-04-08 00:35:13.737 [main] INFO  c.c.etl.tasklet.PreSessionSqlTasklet - [PRE-SESSION] Pre-session SQL completed | JobExecutionId=42
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.414 s -- in com.company.etl.tasklet.PreSessionSqlTaskletTest
+[INFO] Running com.company.etl.writer.RejectTableWriterTest
+2026-04-08 00:35:13.745 [main] INFO  c.c.etl.writer.RejectTableWriter - [REJECT-WRITER] Writing 1 rejected records to dw.REJ_Product_Merchant
+2026-04-08 00:35:13.756 [main] INFO  c.c.etl.writer.RejectTableWriter - [REJECT-WRITER] Writing 1 rejected records to dw.REJ_Product_Merchant
+2026-04-08 00:35:13.760 [main] INFO  c.c.etl.writer.RejectTableWriter - [REJECT-WRITER] Writing 3 rejected records to dw.REJ_Product_Merchant
+2026-04-08 00:35:13.766 [main] INFO  c.c.etl.writer.RejectTableWriter - [REJECT-WRITER] Writing 0 rejected records to dw.REJ_Product_Merchant
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.company.etl.writer.RejectTableWriterTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 76, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ product-merchant-dw-etl ---
+[INFO] Building jar: C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\target\product-merchant-dw-etl-1.0.0.jar
+[INFO] 
+[INFO] --- spring-boot:3.4.0:repackage (repackage) @ product-merchant-dw-etl ---
+[INFO] Replacing main artifact C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\target\product-merchant-dw-etl-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\target\product-merchant-dw-etl-1.0.0.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ product-merchant-dw-etl ---
+[INFO] Loading execution data file C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\target\jacoco.exec
+[INFO] Analyzed bundle 'product-merchant-dw-etl' with 20 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check) @ product-merchant-dw-etl ---
+[INFO] Loading execution data file C:\Users\Yuvaraj.Arumugam\Workspace\07APR2026\03CODE_GEN\product-merchant-dw-etl\target\jacoco.exec
+[INFO] Analyzed bundle 'product-merchant-dw-etl' with 20 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  23.450 s
+[INFO] Finished at: 2026-04-08T00:35:16+05:30
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,14 @@
+com\company\etl\processor\ProductMerchantProcessorTest.class
+com\company\etl\tasklet\EmailNotificationTaskletTest.class
+com\company\etl\listener\JobLoggingListenerTest.class
+com\company\etl\policy\EtlSkipRetryPolicyTest.class
+com\company\etl\reader\InventoryApiClientTest.class
+com\company\etl\interceptor\DqStepExecutionListenerTest.class
+com\company\etl\mapping\ProductRowMapperTest.class
+com\company\etl\listener\StepLoggingListenerTest.class
+com\company\etl\writer\RejectTableWriterTest.class
+com\company\etl\mapping\MerchantRowMapperTest.class
+com\company\etl\BatchApplicationTest.class
+com\company\etl\tasklet\PreSessionSqlTaskletTest.class
+com\company\etl\listener\ChunkLoggingListenerTest.class
+com\company\etl\model\ModelTest.class
